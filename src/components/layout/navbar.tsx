@@ -14,10 +14,29 @@ const NAV_LINKS = [
   { href: "/privacy", label: "Privacy" },
 ];
 
+const emptySubscribe = () => () => {};
+
 export function Navbar() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const mounted = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  const themeAriaLabel = mounted
+    ? `Switch to ${theme === "light" ? "dark" : "light"} mode`
+    : "Toggle color theme";
+
+  const themeIcon = !mounted ? (
+    <Moon className="h-4 w-4 opacity-0" aria-hidden="true" />
+  ) : theme === "light" ? (
+    <Moon className="h-4 w-4" aria-hidden="true" />
+  ) : (
+    <Sun className="h-4 w-4" aria-hidden="true" />
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95">
@@ -63,14 +82,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            aria-label={themeAriaLabel}
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
           >
-            {theme === "light" ? (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            )}
+            {themeIcon}
           </button>
           <Link href="/calculator">
             <Button size="sm">Analyze My LLM Costs</Button>
@@ -81,14 +96,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            aria-label={themeAriaLabel}
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 dark:border-slate-800 dark:text-slate-300"
           >
-            {theme === "light" ? (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            )}
+            {themeIcon}
           </button>
           <button
             type="button"
